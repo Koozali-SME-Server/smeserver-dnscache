@@ -1,0 +1,4 @@
+{
+    (defined $dnscache{'Forwarder'} && $dnscache{'Forwarder'}) ?
+	"export FORWARDONLY=1" : "";
+}
