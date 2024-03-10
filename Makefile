@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-dnscache
+# Makefile for source rpm: smeserver-dnscache
 # $Id: Makefile,v 1.1 2016/02/04 23:29:18 vip-ire Exp $
-NAME := e-smith-dnscache
+NAME := smeserver-dnscache
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common

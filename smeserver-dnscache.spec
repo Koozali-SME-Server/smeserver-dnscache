@@ -1,10 +1,10 @@
 # $Id: e-smith-dnscache.spec,v 1.10 2021/03/16 19:04:01 jpp Exp $
 
-Summary: e-smith module to configure dnscache
-%define name e-smith-dnscache
+Summary: smeserver module to configure dnscache
+%define name smeserver-dnscache
 Name: %{name}
 %define version 2.6.0
-%define release 11
+%define release 12
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -18,11 +18,15 @@ Requires: djbdns
 BuildRequires: e-smith-devtools
 AutoReqProv: no
 
+Provides: e-smith-dnscache
 %description
-e-smith server enhancement to configure and run dnscache as a
+smeserver server enhancement to configure and run dnscache as a
 caching nameserver
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-12.sme
+- Rename to smeserver-dnscache [SME: 12359]
+
 * Wed Jul 12 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 2.6.0-11.sme
 - Roll up patches and move to git repo [SME: 12338]
 
