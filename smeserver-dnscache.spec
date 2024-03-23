@@ -4,7 +4,7 @@ Summary: smeserver module to configure dnscache
 %define name smeserver-dnscache
 Name: %{name}
 %define version 11.0.0
-%define release 1
+%define release 2
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -13,9 +13,9 @@ Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildArchitectures: noarch
-Requires: e-smith-lib >= 1.15.1-19
+Requires: smeserver-lib >= 1.15.1-19
 Requires: djbdns
-BuildRequires: e-smith-devtools
+BuildRequires: smeserver-devtools
 AutoReqProv: no
 
 Provides: e-smith-dnscache
@@ -24,6 +24,9 @@ smeserver server enhancement to configure and run dnscache as a
 caching nameserver
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-2.sme
+- Change Requires: e-smith- to Requires:smeserver-
+
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
 - Update Release and Version to base version and 1st release for SME11 [SME: 12518]
 
