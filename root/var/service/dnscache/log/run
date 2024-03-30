@@ -22,7 +22,7 @@
 #----------------------------------------------------------------------
 
 exec 					\
-    /usr/local/bin/setuidgid dnslog 	\
-    /usr/local/bin/multilog t s5000000  \
+    /usr/bin/setuidgid dnslog 	\
+    /usr/bin/multilog t s5000000  \
     /var/log/dnscache
 
