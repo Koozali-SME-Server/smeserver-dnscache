@@ -1,8 +1,7 @@
 i[Service]
 {
     my $datalimit = $dnscache{'DataLimit'} || "3000000";
-    my $localip = $config->get('LocalIP');
-    my $ListenIP= $dnscache->prop('ListenIP') || $localip->value || "127.0.0.3";
+    my $ListenIP= $dnscache{'ListenIP'} || $LocalIP || "127.0.0.3";
     $OUT = "LimitDATA=$datalimit\n";
     $OUT .= 'Environment="DATALIMIT='.$datalimit.'" "IP='.$ListenIP.'" IPSEND=0.0.0.0 GID=410 UID=410 "ROOT=/var/service/dnscache/root"';
 }
