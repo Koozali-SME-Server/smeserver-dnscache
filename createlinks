@@ -10,7 +10,7 @@ templates2events("/usr/lib/systemd/system/dnscache.forwarder.service.d/51koozali
 	qw(bootstrap-console-save console-save dns-update smeserver-dnscache-update));
 templates2events("/usr/lib/systemd/system/dnscache.service.d/51koozali.conf", 
 	qw(bootstrap-console-save console-save dns-update smeserver-dnscache-update));
-event_link("systemd-reload", qw(console-save dns-update), "89")
+event_link("systemd-reload", qw(console-save dns-update), "89");
 
 foreach my $event (qw(
 	console-save
