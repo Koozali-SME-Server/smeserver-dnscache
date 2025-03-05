@@ -123,7 +123,7 @@ delegate_domains_2DNS(
 #
 ## Ensure that forwarder instance is started
 #system("sv", "u", "/service/dnscache.forwarder");
-/usr/bin/systemctl restart dnscache.forwarder
+system("/usr/bin/systemctl", "restart", "dnscache.forwarder");
 #
 ## http://marc.theaimsgroup.com/?l=djbdns&m=104812086607532&w=2
 #$SIG{'PIPE'} = 'IGNORE';

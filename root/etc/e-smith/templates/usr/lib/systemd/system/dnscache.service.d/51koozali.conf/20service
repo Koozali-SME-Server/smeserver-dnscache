@@ -1,4 +1,4 @@
-i[Service]
+[Service]
 {
     my $datalimit = $dnscache{'DataLimit'} || "3000000";
     my $ListenIP= $dnscache{'ListenIP'} || $LocalIP || "127.0.0.3";
