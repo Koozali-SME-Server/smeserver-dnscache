@@ -4,7 +4,7 @@ Summary: smeserver module to configure dnscache
 %define name smeserver-dnscache
 Name: %{name}
 %define version 11.0.0
-%define release 5
+%define release 6
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -24,6 +24,9 @@ smeserver server enhancement to configure and run dnscache as a
 caching nameserver
 
 %changelog
+* Sat Mar 01 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-6.sme
+- move to full systemd units [SME: 12878]
+
 * Thu Apr 04 2024 Brian Read <brianr@koozali.org> 11.0.0-5.sme
 - Update createlinks to create smeserver-package-update event[SME: 12579]
 
@@ -506,6 +509,19 @@ perl createlinks
 /sbin/e-smith/create-system-user dnslog 411 \
     "DNS log user" /var/log /bin/false
 
+if [ $1 -gt 1 ] ; then
+  if [ -e /var/service/dnscache/run ] ; then
+        /usr/bin/sv d dnscache
+        /usr/bin/sv d dnscache/log
+  fi
+  if [ -e /var/service/dnscache.forwarder/run ] ; then
+        /usr/bin/sv d dnscache.forwarder
+        /usr/bin/sv d dnscache.forwarder/log
+  fi
+fi
+exit 0
+
+
 %post
 # Remove any left over env/FORWARDONLY file
 rm -f /var/service/dnscache/env/FORWARDONLY
@@ -515,14 +531,11 @@ rm -rf $RPM_BUILD_ROOT
 (cd root ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
     --dir /var/service/dnscache 'attr(0755,root,root)' \
-    --dir /var/service/dnscache/log 'attr(0755,root,root)' \
-    --file /var/service/dnscache/run 'attr(0750,root,root)' \
     --file /var/service/dnscache/dnscache-log.pl 'attr(0750,root,root)' \
-    --file /var/service/dnscache/log/run 'attr(0750,root,root)' \
     --dir /var/log/dnscache 'attr(02755,dnslog,dnslog)' \
     --dir /var/log/dnscache.forwarder 'attr(02755,dnslog,dnslog)' \
-    --file /var/service/dnscache.forwarder/run 'attr(0750,root,root)' \
-    --file /var/service/dnscache.forwarder/log/run 'attr(0750,root,root)' \
+    --file /sbin/e-smith/systemd/dnscache-pre 'attr(0750,root,root)' \
+    --file /sbin/e-smith/systemd/dnscache.forwarder-pre 'attr(0750,root,root)' \
     > %{name}-%{version}-%{release}-filelist
 echo "%doc COPYING" >> %{name}-%{version}-%{release}-filelist
 

@@ -1,0 +1,10 @@
+[Service]
+{
+    my $datalimit = $dnscache{'DataLimit'} || "12000000";
+    my $c = $dnscache{'CacheSize'} || 10000000;
+    my $forwarder = (defined $dnscache{'Forwarder'} && $dnscache{'Forwarder'}) ?  "FORWARDONLY=1" : "";
+    $OUT = "LimitDATA=$datalimit\n";
+    $OUT .= 'Environment=\n";
+    $OUT .= 'Environment="DATALIMIT='.$datalimit.'" "IP=127.0.0.2" IPSEND=0.0.0.0 '.$forwarder.' CACHESIZE='.$c.' GID=410 UID=410 "ROOT=/var/service/dnscache.forwarder/root"';
+}
+

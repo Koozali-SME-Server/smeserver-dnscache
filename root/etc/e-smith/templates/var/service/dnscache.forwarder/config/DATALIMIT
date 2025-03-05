@@ -1,4 +1,0 @@
-{
-    my $datalimit = $dnscache{'DataLimit'} || 12000000;
-    "DATALIMIT=$datalimit";
-}

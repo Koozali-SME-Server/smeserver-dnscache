@@ -1,4 +1,0 @@
-{
-    my $c = $dnscache{'CacheSize'} || 10000000;
-    "export CACHESIZE=$c"
-}

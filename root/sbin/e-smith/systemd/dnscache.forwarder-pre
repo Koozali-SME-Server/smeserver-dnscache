@@ -1,12 +1,9 @@
 #! /bin/sh
 exec 2>&1
-. ./config
-
+cd /var/service/dnscache.forwarder/
 # Ensure that dnscache has source of randomness to initialise its source
 # port RNG
 test -f ./seed ||  /bin/dd if=/dev/urandom bs=128 count=1 of=seed
 exec<./seed
+exit 0
 
-# http://marc.theaimsgroup.com/?l=djbdns&m=104812086607532&w=2
-trap "" SIGPIPE
-exec envuidgid dnscache softlimit -o250 -d "$DATALIMIT" /usr/local/bin/dnscache

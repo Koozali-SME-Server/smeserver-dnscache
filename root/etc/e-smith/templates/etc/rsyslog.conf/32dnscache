@@ -1,0 +1,6 @@
+#dnscache
+:programname, isequal, "dnscache"            /var/log/dnscache/dnscache.log
+& stop
+:programname, isequal, "dnscache.forwarder"            /var/log/dnscache.forwarder/dnscache.forwarder.log
+& stop
+

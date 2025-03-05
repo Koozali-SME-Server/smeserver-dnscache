@@ -38,7 +38,7 @@ unless (-f "/var/service/dnscache/seed")
                   or warn("Could not create seed file");
 }
 
-open(STDIN, "<./seed") or warn "Failed to redirect input from seed file: $!";
+open(STDIN, "</var/service/dnscache/seed") or warn "Failed to redirect input from seed file: $!";
 open(STDERR, ">&STDOUT") or warn "Failed to redirect stderr to stdout: $!";;
 
 my $config = esmith::ConfigDB->open or die "Could not open config db.";
@@ -71,7 +71,7 @@ $ENV{FORWARDONLY} = '1';
 $ENV{IP} = $dnscache->prop('ListenIP') || $localip->value;
 $ENV{IPSEND} = $dnscache->prop('SendIP') || '0.0.0.0';
 $ENV{CACHESIZE} = 200000;
-$ENV{ROOT} = '/service/dnscache/root';
+$ENV{ROOT} = '/var/service/dnscache/root';
 
 my $domains = esmith::DomainsDB->open or die "Could not open Domains db.";
 my $nets = esmith::NetworksDB->open or die "Could not open Networks db.";
@@ -119,18 +119,18 @@ delegate_domains_2DNS(
 		$domains->get_all_by_prop('type', 'domain-remote')
 ));
 
-my $datalimit = $dnscache->prop('DataLimit') || 3000000;
-
-# Ensure that forwarder instance is started
-system("sv", "u", "/service/dnscache.forwarder");
-
-# http://marc.theaimsgroup.com/?l=djbdns&m=104812086607532&w=2
-$SIG{'PIPE'} = 'IGNORE';
-exec("envuidgid", "dnscache", "softlimit", "-o250", "-d", "$datalimit",
-    "/usr/local/bin/dnscache")
-    or die "failed to execute envuidgid/softlimit/dnscache: $!";
-# NOTREACHED
-exit (1);
+#my $datalimit = $dnscache->prop('DataLimit') || 3000000;
+#
+## Ensure that forwarder instance is started
+#system("sv", "u", "/service/dnscache.forwarder");
+/usr/bin/systemctl restart dnscache.forwarder
+#
+## http://marc.theaimsgroup.com/?l=djbdns&m=104812086607532&w=2
+#$SIG{'PIPE'} = 'IGNORE';
+#exec("envuidgid", "dnscache", "softlimit", "-o250", "-d", "$datalimit",
+#    "/usr/local/bin/dnscache")
+#    or die "failed to execute envuidgid/softlimit/dnscache: $!";
+exit (0);
 
 sub allow_networks_2access_cache
 {
