@@ -7,7 +7,7 @@ Name: %{name}
 %define release 6
 Version: %{version}
 Release: %{release}%{?dist}
-License: GPL
+License: GPL2.0
 Group: System Environment/Base
 Source: %{name}-%{version}.tar.xz
 
